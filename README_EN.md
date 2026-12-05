@@ -1,0 +1,95 @@
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="Resources/README-AppIcon-Dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="Resources/README-AppIcon-Light.png" />
+    <img src="Resources/README-AppIcon-Light.png" width="124" height="124" alt="SysPulse Icon" />
+  </picture>
+  <h1>SysPulse</h1>
+  <p><strong>System monitor, cleaner, and modular utility toolkit for macOS (Apple Silicon)</strong></p>
+
+  <p>
+    <a href="https://github.com/Rabbit-Spec/macOS-SysPulse/releases"><img src="https://img.shields.io/github/v/release/Rabbit-Spec/macOS-SysPulse?style=flat-square&color=00B4D8" alt="Latest Release" /></a>
+    <a href="https://github.com/Rabbit-Spec/macOS-SysPulse/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-2EC4B6?style=flat-square" alt="License: MIT" /></a>
+    <img src="https://img.shields.io/badge/Platform-macOS%2026%2B%20%7C%20arm64-7209B7?style=flat-square" alt="Platform" />
+    <a href="https://space.bilibili.com/7135720"><img src="https://img.shields.io/badge/Bilibili-汤圆__Lyric-FB7299?style=flat-square" alt="Bilibili" /></a>
+  </p>
+
+  <p><a href="README.md">简体中文</a> · <strong>English</strong></p>
+</div>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="Resources/SysPulse-Keynote-Dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="Resources/SysPulse-Keynote-Light.png" />
+    <img src="Resources/SysPulse-Keynote-Light.png" width="100%" alt="SysPulse Overview" />
+  </picture>
+</p>
+
+---
+
+## Features
+
+### 1. System Overview & Menu Bar
+- **Hardware Monitoring**: Real-time metrics for CPU (super cores and performance cores), GPU, memory pressure, disk space, temperatures, and system power draw.
+- **Menu Bar HUD**: Displays `CPU / GPU`, `RAM / Temp`, `Network Speed`, and `Power` in the menu bar, pausing animations automatically when the window is hidden or occluded.
+- **Fans & Power**: Reads fan speeds with **Auto / Cooling / Max** modes; shows internal battery, AC power, external UPS status, and Bluetooth battery levels for AirPods and Magic accessories; includes a clamshell sleep-prevention toggle.
+
+### 2. Network Monitor & Speed Test
+- **Per-App Traffic**: Tracks real-time upload/download rates and 24-hour usage per app or active socket, reading physical interfaces when a TUN proxy is active to avoid double counting.
+- **Speed Test**: Uses macOS `networkQuality` to measure bandwidth, latency (RPM), and jitter.
+
+### 3. Cleanup, Optimization, Apps & Disk Space
+- **System Cleanup**: Scans system/app caches, browser caches, Xcode build artifacts, logs, and Trash; supports custom exclusion folders and skips active background services.
+- **System Optimization**: Includes 18 maintenance checks (broken launch items, stale file associations, old caches, DNS and icon cache refresh) plus 6 quick fixes (input method, Notification Center, Universal Clipboard, Spotlight, Finder & Dock, Control Center).
+- **App & Startup Manager**: Uninstalls apps along with leftover files (with options to clear app data only or uninstall via Homebrew Cask), and manages LaunchAgents, LaunchDaemons, and Login Items.
+- **Disk Space Analysis**: Breaks down storage usage by folder hierarchy, file category (including RAW photos, AI model weights, and build caches), and largest files.
+
+### 4. Modules (Disabled by Default, Enable on Demand)
+All optional modules stay off after installation and run no background tasks until enabled under **Modules** (`⌘7`), with drag-and-drop reordering:
+
+- **PS Portal Bitrate Enhancer (v0.1.11)**: Unlocks PS Portal's LAN streaming bitrate cap with `65 / 100 / 200 Mbps` profiles and background auto-standby; video streams directly to Portal without routing through the Mac.
+- **Wi-Fi Low Latency (v0.1.2)**: Temporarily disables macOS `awdl0` to prevent background AirDrop scanning spikes during wireless streaming, restoring it automatically on exit.
+- **LAN Device Scanner (v0.1.4)**: Discovers active devices on the local subnet with IP, MAC, hostname, and vendor lookup, supporting custom labels, icons, quick copy, and router DHCP `.csv` import.
+- **UPS Power Manager (v0.1.8)**: Reads battery charge, load wattage, and runtime from USB UPS units; safely ejects external drives and triggers sleep or shutdown at configurable thresholds.
+- **Antigravity Extension (v0.2.1)**: Unlocks the 256K context limit in the Antigravity language server and integrates light/dark themes, Chinese UI localization, and quota sidebar toggles.
+- **AI Tool Cleaner (v0.1.4)**: Cleans caches, expired sessions, broken MCP/Hook configs, and Git worktrees across Claude, Codex, Cursor, Antigravity, Ollama, QwenWork, and DoubaoWork, with SQLite compaction.
+- **Software Updater (v0.1.6)**: Checks and installs app and CLI updates across App Store, Homebrew, Sparkle, and direct vendor channels, verifying code signatures and Team ID before replacement.
+- **iOS Virtual Location (v0.1.4)**: Simulates iPhone GPS location over Bluetooth or USB without jailbreak, with map pin selection, place search, GCJ-02 coordinate offset, and timed restore (requires user-supplied accessory credentials).
+
+### 5. Permissions & Power Efficiency
+- **Permission Center**: Manages Full Disk Access, Bluetooth, Notifications, Fan Control, and maintenance privileges in one place, using Touch ID after initial password setup.
+- **Sleep & Idle Throttling**: Pauses background polling when the Mac sleeps, turns off the display, or hides the main window.
+
+---
+
+## Download & Installation
+
+1. Download `SysPulse-v0.1.22.dmg` from [**GitHub Releases**](https://github.com/Rabbit-Spec/macOS-SysPulse/releases).
+2. Open the DMG and drag **`SysPulse.app`** into **`Applications`**.
+3. If macOS shows an unsigned developer prompt on first launch, run:
+   ```bash
+   sudo xattr -rd com.apple.quarantine /Applications/SysPulse.app
+   ```
+
+---
+
+## Build from Source
+
+SysPulse is built with **Swift 6 + SwiftUI + AppKit + IOKit**:
+
+```bash
+git clone https://github.com/Rabbit-Spec/macOS-SysPulse.git
+cd macOS-SysPulse
+./scripts/build_app.sh release
+```
+
+Built `.app` bundles and `.dmg` images are output to `../build/`.
+
+---
+
+## Author & License
+
+- **Author**: [Rabbit-Spec](https://github.com/Rabbit-Spec)
+- **Bilibili**: [汤圆_Lyric](https://space.bilibili.com/7135720)
+- **License**: Released under the [MIT License](LICENSE).
+- **References**: CleanMyMac, Mole, Cleer, Surge, accessory-location
